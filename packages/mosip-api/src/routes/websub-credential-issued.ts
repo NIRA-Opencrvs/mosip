@@ -181,16 +181,10 @@ export const credentialErrorHandler = async (
 ) => {
   try {
     const transactionId = request.body.event.data.registrationId;
-    console.log("Received error from MOSIP for transactionId: ", transactionId);
 
     const { token, registrationNumber } =
       getTransaction(transactionId);
     const { eventId, actionId } = decode(token) as TokenPayload;
-
-    console.log(
-      `[mosip-error-callback] resolved transaction registrationId=${transactionId} ` +
-        `registrationNumber=${registrationNumber} eventId=${eventId} actionId=${actionId}`,
-    );
 
     // With client credentials configured, confirm with a freshly issued token:
     // it survives OpenCRVS redeployments that happened while the credential was
@@ -201,19 +195,7 @@ export const credentialErrorHandler = async (
       ? await opencrvs.getConfirmationToken(eventId, actionId)
       : token;
 
-
-    console.log(
-        "[mosip-error-callback] raw body:",
-        JSON.stringify(request.body),
-      );
-
     const { failureReason, registrationType } = request.body.event.data;
-
-    console.log(
-      `[mosip-error-callback] failureReason="${failureReason}" ` +
-        `registrationType=${registrationType ?? "-"} ` +
-        `directAuth=${opencrvs.isDirectAuthConfigured()}`,
-    );
 
     await opencrvs.rejectRegistration(
       {

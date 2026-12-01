@@ -193,11 +193,6 @@ export const rejectRegistration = async (
 ) => {
   const url = new URL("events", env.OPENCRVS_GATEWAY_URL).toString();
   const client = createClient(url, `Bearer ${token}`);
-
-  console.log(
-    `[mosip-reject] start eventId=${eventId} actionId=${actionId} reason="${failureReason}"`,
-  );
-
  
   const event = (await rejectStep("register.reject", eventId, () =>
     client.event.actions.register.reject.mutate({

@@ -112,9 +112,9 @@ export const credentialIssuedHandler = async (
         },
         { token: confirmationToken },
       );
-       await opencrvs.sendMosipNotification(
+      await opencrvs.sendMosipNotification(
         { eventId, registrationNumber },
-        { token: confirmationToken },
+        { token },
       );
     } else {
       
@@ -133,9 +133,9 @@ export const credentialIssuedHandler = async (
         },
         { token: confirmationToken},
       );
-       await opencrvs.sendMosipNotification(
+      await opencrvs.sendMosipNotification(
         { eventId, registrationNumber },
-        { token: confirmationToken },
+        { token },
       );
     }
 

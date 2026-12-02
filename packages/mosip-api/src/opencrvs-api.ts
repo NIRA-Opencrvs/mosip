@@ -267,7 +267,7 @@ export const sendMosipNotification = async (
 
     if (!response.ok) {
       console.error(
-        `Failed to send MOSIP notification: ${response.status} ${response.statusText}`,
+        `Failed to send MOSIP notification for event ${eventId}: ${response.status} ${response.statusText} ${await response.text()}`,
       );
     } else {
       console.log(

@@ -246,9 +246,11 @@ export const sendMosipNotification = async (
   {
     eventId,
     registrationNumber,
+    event,
   }: {
     eventId: string;
     registrationNumber: string;
+    event: unknown;
   },
   { token }: { token: string },
 ): Promise<void> => {
@@ -261,7 +263,7 @@ export const sendMosipNotification = async (
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ eventId, registrationNumber }),
+        body: JSON.stringify({ eventId, registrationNumber, event }),
       },
     );
 

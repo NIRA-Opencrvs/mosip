@@ -100,7 +100,7 @@ export const credentialIssuedHandler = async (
       const childNIN = verifiableCredential.credentialSubject.NIN;
 
       
-      await opencrvs.confirmRegistration(
+      const confirmedEvent = await opencrvs.confirmRegistration(
         {
           eventId,
           actionId,
@@ -112,13 +112,13 @@ export const credentialIssuedHandler = async (
         },
         { token: confirmationToken },
       );
-       await opencrvs.sendMosipNotification(
-        { eventId, registrationNumber },
+      await opencrvs.sendMosipNotification(
+        { eventId, registrationNumber, event: confirmedEvent },
         { token: confirmationToken },
       );
     } else {
       
-      await opencrvs.confirmRegistration(
+      const confirmedEvent = await opencrvs.confirmRegistration(
         {
           eventId,
           actionId,
@@ -133,8 +133,8 @@ export const credentialIssuedHandler = async (
         },
         { token: confirmationToken},
       );
-       await opencrvs.sendMosipNotification(
-        { eventId, registrationNumber },
+      await opencrvs.sendMosipNotification(
+        { eventId, registrationNumber, event: confirmedEvent },
         { token: confirmationToken },
       );
     }

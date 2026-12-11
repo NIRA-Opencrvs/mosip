@@ -1,5 +1,6 @@
 import { env } from "./constants";
 import { createClient } from "@opencrvs/toolkit/api";
+import type { EventDocument } from "@opencrvs/toolkit/events";
 import crypto from "node:crypto";
 
 export class OpenCRVSError extends Error {
@@ -246,9 +247,11 @@ export const sendMosipNotification = async (
   {
     eventId,
     registrationNumber,
+    event,
   }: {
     eventId: string;
     registrationNumber: string;
+    event?: EventDocument;
   },
   { token }: { token: string },
 ): Promise<void> => {
@@ -261,7 +264,7 @@ export const sendMosipNotification = async (
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ eventId, registrationNumber }),
+        body: JSON.stringify({ eventId, registrationNumber, event }),
       },
     );
 
